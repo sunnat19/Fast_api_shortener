@@ -30,6 +30,8 @@ async def redirect_to_original(
         # Check expiry from cache
         if data.get("expires_at"):
             exp = datetime.fromisoformat(data["expires_at"])
+            if exp.tzinfo is None:
+                exp = exp.replace(tzinfo=timezone.utc)
             if exp < datetime.now(timezone.utc):
                 raise HTTPException(
                     status_code=status.HTTP_410_GONE, detail="Link has expired"

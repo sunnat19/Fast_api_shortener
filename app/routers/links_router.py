@@ -35,7 +35,7 @@ async def _cache_link(link: Link) -> None:
     )
     ttl = settings.LINK_CACHE_TTL_SECONDS
     if link.expires_at:
-        remaining = (link.expires_at - datetime.now(timezone.utc)).total_seconds()
+        remaining = (link.expires_at.replace(tzinfo=timezone.utc) - datetime.now(timezone.utc)).total_seconds()
         if remaining > 0:
             ttl = min(ttl, int(remaining))
     await r.setex(f"link:{link.short_code}", ttl, payload)

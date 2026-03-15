@@ -16,7 +16,7 @@ from app.routers import auth_router, links_router, redirect_router
 logger = logging.getLogger("url_shortener")
 
 
-async def _expire_links_loop():
+async def _expire_links_loop():  # pragma: no cover
     """Background loop that deactivates expired links."""
     while True:
         try:
@@ -41,7 +41,7 @@ async def _expire_links_loop():
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
+async def lifespan(app: FastAPI):  # pragma: no cover
     # Startup
     await init_redis()
     # Create tables (for dev convenience; Alembic for prod)

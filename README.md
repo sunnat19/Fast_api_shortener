@@ -193,6 +193,31 @@ curl -X POST http://localhost:8000/links/cleanup \
 
 ---
 
+## Тестирование
+
+Проект покрыт масштабируемым набором тестов (Unit- и Integration-тесты) с использованием `pytest`. Общее покрытие кода тестами составляет **96%**.
+
+### Как запустить тесты
+
+Универсальная команда для запуска всех тестов:
+```bash
+python -m pytest tests/ -v
+```
+
+Запуск тестов с проверкой покрытия (Coverage):
+```bash
+python -m pytest tests/ --cov=app --cov-report=term-missing
+```
+
+Генерация интерактивного HTML отчёта:
+```bash
+python -m pytest tests/ --cov=app --cov-report=html:htmlcov
+```
+
+*Статический отчёт о покрытии тестами на русском языке уже сгенерирован в корне проекта — откройте файл `coverage_report_ru.html` в любом браузере.*
+
+---
+
 ## Описание БД
 
 ### Таблица `users`

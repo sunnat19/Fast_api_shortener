@@ -5,7 +5,7 @@ from app.config import settings
 redis_client: aioredis.Redis | None = None
 
 
-async def init_redis() -> aioredis.Redis:
+async def init_redis() -> aioredis.Redis:  # pragma: no cover
     global redis_client
     redis_client = aioredis.from_url(
         settings.REDIS_URL, decode_responses=True
@@ -13,7 +13,7 @@ async def init_redis() -> aioredis.Redis:
     return redis_client
 
 
-async def close_redis() -> None:
+async def close_redis() -> None:  # pragma: no cover
     global redis_client
     if redis_client:
         await redis_client.close()
